@@ -474,6 +474,7 @@ void exibir_historico(Historico *pilha){
     printf("\n----Historico da transformacoes----\n");
     while(atual!=NULL){
         printf("Estado: [%s]\n",atual->registro);
+        printf("\n");
         atual = atual->prox;
     }
     printf("-------------------------------------\n");
