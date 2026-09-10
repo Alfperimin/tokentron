@@ -11,6 +11,7 @@
 #define TAM_NOME 100
 #define TAM_HASH 1000
 #define MAX_VOCAB 1000
+#define PASTA_ARQUIVOS "Entradas/"
 
 /* Definição das estruturas de dados --------------------------------------------- */
 
@@ -856,11 +857,18 @@ int main() {
 
         switch (opcao) {
             case 1:
-                printf("Nome do arquivo (ex: doc.txt): ");
-                fgets(nome_arquivo, TAM_NOME, stdin);
-                nome_arquivo[strcspn(nome_arquivo, "\n")] = '\0';
+                char apenas_nome[TAM_NOME + sizeof(PASTA_ARQUIVOS)];
 
-                if (strlen(nome_arquivo) > 0) {
+                printf("Nome do arquivo (ex: doc.txt): ");
+                fgets(apenas_nome, TAM_NOME - strlen(PASTA_ARQUIVOS), stdin);
+                apenas_nome[strcspn(apenas_nome, "\n")] = '\0';
+
+                if (strlen(apenas_nome) > 0) {
+                    snprintf(nome_arquivo, sizeof(nome_arquivo),
+                        "%s%.*s", PASTA_ARQUIVOS,
+                        (int)(sizeof(nome_arquivo) - strlen(PASTA_ARQUIVOS) - 1),
+                        apenas_nome);
+                    
                     enqueue(&fila, nome_arquivo);
                     printf("'%s' inserido na fila.\n", nome_arquivo);
                 } else {
